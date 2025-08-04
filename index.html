@@ -1,0 +1,3785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hyderabad Real Estate Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #05b9fa;
+      --primary-dark: #1d4ed8;
+      --primary-light: #93c5fd;
+      --secondary: #10b981;
+      --secondary-dark: #059669;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --bg: #f8fafc;
+      --header-bg: #ffffff;
+      --footer-bg: #040608;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --text-lighter: #94a3b8;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.1);
+      --radius: 8px;
+      --radius-lg: 12px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --section-padding: 40px 0; /* Reduced padding */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-top: 80px;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 12px 28px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .section {
+      padding: var(--section-padding);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px; /* Reduced margin */
+      position: relative;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+
+    .section-title p {
+      color: var(--text-light);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: var(--accent);
+      margin: 15px auto 0; /* Reduced margin */
+      border-radius: 2px;
+    }
+
+    /* Header */
+    header {
+      background: var(--header-bg);
+      color: var(--text);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+    }
+
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .logo span {
+      color: var(--accent);
+      margin-left: 5px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      margin-right: 30px;
+    }
+
+    .nav-links li {
+      margin-left: 25px;
+      position: relative;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      font-size: 1.05rem;
+      transition: var(--transition);
+      padding: 8px 0;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .nav极速赛车开奖直播官网-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    /* Hero Section - Fixed */
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Hero Image */
+    .hero-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 1;
+    }
+    
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      line-height: 1.2;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      opacity: 0.9;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .hero-btns .btn {
+      padding: 15px 35px;
+      font-size: 1.1rem;
+    }
+
+    /* Stats Section */
+    .stats {
+      position: relative;
+      margin-top: -80px;
+      z-index: 2;
+    }
+
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200极速赛车开奖直播官网px, 1fr));
+      gap: 20px;
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 30px; /* Reduced padding */
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 15px; /* Reduced padding */
+      transition: var(--transition);
+      background: var(--card-bg);
+      border-radius: var(--radius);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px; /* Reduced margin */
+      line-height: 1;
+    }
+
+    .stat-label {
+      color: var(--text-light);
+      font-size: 1rem;
+    }
+
+    /* Search Form */
+    .search-form {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 25px; /* Reduced padding */
+      margin-top: 30px; /* Reduced margin */
+      box-shadow: var(--shadow-lg);
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .search-form h3 {
+      color: var(--primary);
+      margin-bottom: 15px; /* Reduced margin */
+      text-align: center;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; /* Reduced gap */
+    }
+
+    .form-group {
+      margin-bottom: 12px; /* Reduced margin */
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px; /* Reduced margin */
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px; /* Reduced padding */
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    .search-btn {
+      grid-column: 1 / -1;
+      margin-top: 8px; /* Reduced margin */
+    }
+
+    /* Features Section */
+    .features {
+      background: white;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px; /* Reduced gap */
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 25px; /* Reduced padding */
+      text-align: center;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-light);
+    }
+
+    .feature-icon {
+      width: 70px; /* Slightly smaller */
+      height: 70px; /* Slightly smaller */
+      background: rgba(37, 99, 235, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px; /* Reduced margin */
+      color: var(--primary);
+      font-size: 1.8rem; /* Slightly smaller */
+      transition: var(--transition);
+    }
+
+    .feature-card:hover .feature-icon {
+      background: var(--primary);
+      color: white;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 12px; /* Reduced margin */
+      color: var(--primary);
+    }
+
+    /* Location Blocks */
+    .location-blocks {
+      background: linear-gradient(rgba(37, 99, 235, 0.03), rgba(37, 99, 235, 0.03));
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px; /* Reduced gap */
+    }
+
+    .location-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      height: 280px; /* Slightly shorter */
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+
+    .location-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .location-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .location-card:hover .location-img {
+      transform: scale(1.1);
+    }
+
+    .location-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      padding: 15px; /* Reduced padding */
+      color: white;
+    }
+
+    .location-title {
+      font-size: 1.4rem; /* Slightly smaller */
+      margin-bottom: 5px;
+    }
+
+    .location-properties {
+      font-size: 0.85rem; /* Slightly smaller */
+      opacity: 0.8;
+    }
+
+    /* Properties Section */
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 25px; /* Reduced gap */
+    }
+
+    .property-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      position: relative;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .property-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-light);
+    }
+
+    .property-badge {
+      position: absolute;
+      top: 15px; /* Reduced top */
+      right: 15px; /* Reduced right */
+      background: var(--accent);
+      color: white;
+      padding: 4px 12px; /* Reduced padding */
+      border-radius: 50px;
+      font-size: 0.85rem; /* Slightly smaller */
+      font-weight: 600;
+      z-index: 1;
+    }
+
+    .property-img {
+      height: 240px; /* Slightly shorter */
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .property-content {
+      padding: 20px; /* Reduced padding */
+    }
+
+    .property-price {
+      font-size: 1.4rem; /* Slightly smaller */
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px; /* Reduced margin */
+    }
+
+    .property-title {
+      font-size: 1.2rem; /* Slightly smaller */
+      margin-bottom: 8px; /* Reduced margin */
+    }
+
+    .property-location {
+      color: var(--text-light);
+      margin-bottom: 12px; /* Reduced margin */
+      display: flex;
+      align-items: center;
+    }
+
+    .property-location i {
+      margin-right: 5px;
+      color: var(--accent);
+    }
+
+    .property-details {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #eee;
+      padding-top: 12px; /* Reduced padding */
+      margin-top: 12px; /* Reduced margin */
+    }
+
+    .property-detail {
+      text-align: center;
+    }
+
+    .property-detail i {
+      color: var(--accent);
+      margin-right: 5px;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: linear-gradient(rgba(37, 99, 235, 0.03), rgba(37, 99, 235, 0.03));
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px; /* Reduced gap */
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 25px; /* Reduced padding */
+      box-shadow: var(--shadow);
+      position: relative;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .testimonial-card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 15px; /* Reduced top */
+      left: 15px; /* Reduced left */
+      font-size: 4rem; /* Slightly smaller */
+      color: rgba(37, 99, 235, 0.1);
+      font-family: serif;
+      line-height: 1;
+    }
+
+    .testimonial-content {
+      margin-bottom: 15px; /* Reduced margin */
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+    }
+
+    .author-img {
+      width: 55px; /* Slightly smaller */
+      height: 55px; /* Slightly smaller */
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 12px; /* Reduced margin */
+    }
+
+    .author-info h4 {
+      margin-bottom: 4px; /* Reduced margin */
+    }
+
+    .author-info p {
+      color: var(--text-light);
+      font-size: 0.85rem; /* Slightly smaller */
+    }
+
+    /* Blog Section */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 25px; /* Reduced gap */
+    }
+
+    .blog-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .blog-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .blog-img {
+      height: 200px; /* Slightly shorter */
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .blog-content {
+      padding: 20px; /* Reduced padding */
+    }
+
+    .blog-date {
+      color: var(--accent);
+      font-size: 0.85rem; /* Slightly smaller */
+      font-weight: 600;
+      margin-bottom: 8px; /* Reduced margin */
+      display: block;
+    }
+
+    .blog-title {
+      font-size: 1.2rem; /* Slightly smaller */
+      margin-bottom: 12px; /* Reduced margin */
+      transition: color 0.3s ease;
+    }
+
+    .blog-card:hover .blog-title {
+      color: var(--primary);
+    }
+
+    .blog-excerpt {
+      color: var(--text-light);
+      margin-bottom: 12px; /* Reduced margin */
+    }
+
+    .read-more {
+      color: var(--primary);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      transition: var(--transition);
+    }
+
+    .read-more i {
+      margin-left: 5px;
+      transition: transform 0.3s ease;
+    }
+
+    .blog-card:hover .read-more {
+      color: var(--primary-dark);
+    }
+
+    .blog-card:hover .read-more i {
+      transform: translateX(3px);
+    }
+
+    /* Contact Section */
+    .contact {
+      background: white;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px; /* Reduced gap */
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 25px; /* Reduced margin */
+      margin-top: 1px;
+    }
+
+    .contact-icon {
+      width: 45px; /* Slightly smaller */
+      height: 45px; /* Slightly smaller */
+      background: rgba(37, 99, 235, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.1rem; /* Slightly smaller */
+      margin-right: 12px; /* Reduced margin */
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .contact-card:hover .contact-icon {
+      background: var(--primary);
+      color: white;
+    }
+
+    .contact-text h3 {
+      font-size: 1.1rem; /* Slightly smaller */
+      margin-bottom: 8px; /* Reduced margin */
+    }
+
+    .contact-text p {
+      color: var(--text-light);
+      line-height: 2.9;
+    }
+
+    /* About Page */
+    .about-hero {
+      height: 380px; /* Slightly shorter */
+      display: flex;
+      align-items: center;
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+      color: white;
+      text-align: center;
+    }
+
+    .about-hero h1 {
+      font-size: 2.8rem; /* Slightly smaller */
+    }
+
+    .about-mission {
+      padding: 50px 0; /* Reduced padding */
+      background: linear-gradient(rgba(37, 99, 235, 0.03), rgba(37, 99, 235, 0.03));
+    }
+
+    .mission-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px; /* Reduced gap */
+      align-items: center;
+    }
+
+    .mission-img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mission-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .mission-content h2 {
+      color: var(--primary);
+      margin-bottom: 15px; /* Reduced margin */
+    }
+
+    .mission-content p {
+      margin-bottom: 15px; /* Reduced margin */
+    }
+
+    .about-team {
+      padding: 50px 0; /* Reduced padding */
+      background: white;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px; /* Reduced gap */
+    }
+
+    .team-card {
+      text-align: center;
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 25px; /* Reduced padding */
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .team-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .team-img {
+      width: 140px; /* Slightly smaller */
+      height: 140px; /* Slightly smaller */
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 15px; /* Reduced margin */
+      border: 4px solid rgba(37, 99, 235, 0.1); /* Slightly thinner border */
+    }
+
+    .team-name {
+      color: var(--primary);
+      margin-bottom: 4px; /* Reduced margin */
+    }
+
+    .team-position {
+      color: var(--text-light);
+      margin-bottom: 12px; /* Reduced margin */
+    }
+
+    .team-social {
+      display: flex;
+      justify-content: center;
+      gap: 8px; /* Reduced gap */
+    }
+
+    .team-social a {
+      width: 32px; /* Slightly smaller */
+      height: 32px; /* Slightly smaller */
+      background: rgba(37, 99, 235, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      transition: var(--transition);
+    }
+
+    .team-social a:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* About Achievements */
+    .about-achievements {
+      padding: 50px 0; /* Reduced padding */
+      background: linear-gradient(rgba(37, 99, 235, 0.03), rgba(37, 99, 235, 0.03));
+    }
+
+    .achievements-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px; /* Reduced gap */
+    }
+
+    .achievement-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 25px; /* Reduced padding */
+      text-align: center;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .achievement-icon {
+      font-size: 2.8rem; /* Slightly smaller */
+      color: var(--accent);
+      margin-bottom: 15px; /* Reduced margin */
+    }
+
+    .achievement-number {
+      font-size: 2.3rem; /* Slightly smaller */
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px; /* Reduced margin */
+    }
+
+    .achievement-title {
+      font-size: 1.1rem; /* Slightly smaller */
+      color: var(--text);
+    }
+
+    /* About Timeline */
+    .about-timeline {
+      padding: 50px 0; /* Reduced padding */
+      background: white;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background: var(--primary);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -2px;
+    }
+
+    .timeline-item {
+      padding: 8px 35px; /* Reduced padding */
+      position: relative;
+      width: 50%;
+      box-sizing: border-box;
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 18px; /* Slightly smaller */
+      height: 18极速赛车开奖直播官网px; /* Slightly smaller */
+      background: white;
+      border: 4px solid var(--accent);
+      border-radius: 50%;
+      top: 12px; /* Adjusted top */
+      z-index: 1;
+    }
+
+    .left {
+      left: 0;
+      text-align: right;
+    }
+
+    .right {
+      left: 50%;
+      text-align: left;
+    }
+
+    .left::after {
+      right: -10px; /* Adjusted right */
+    }
+
+    .right::after {
+      left: -10px; /* Adjusted left */
+    }
+
+    .timeline-content {
+      padding: 18px; /* Reduced padding */
+      background: rgba(37, 99, 235, 0.05);
+      border-radius: var(--radius);
+      position: relative;
+    }
+
+    .timeline-date {
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px; /* Reduced margin */
+    }
+
+    .timeline-title {
+      font-size: 1.1rem; /* Slightly smaller */
+      margin-bottom: 8px; /* Reduced margin */
+      color: var(--primary);
+    }
+
+    /* Single Property Page */
+    .property-header {
+      padding: 90px 0 30px; /* Reduced padding */
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3极速赛车开奖直播官网D%3D&auto=format&fit=crop&w=2073&q=80') no-repeat center center/cover;
+      color: white;
+    }
+
+    .property-header h1 {
+      font-size: 2.3rem; /* Slightly smaller */
+      margin-bottom: 8px; /* Reduced margin */
+    }
+
+    .property-header p {
+      font-size: 1.1rem; /* Slightly smaller */
+      opacity: 0.9;
+    }
+
+    .property-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px; /* Reduced gap */
+      padding: 35px 0; /* Reduced padding */
+    }
+
+    .property-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 15px; /* Reduced gap */
+    }
+
+    .gallery-main {
+      grid-column: span 2;
+      height: 450px; /* Slightly shorter */
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-thumb {
+      height: 220px; /* Slightly shorter */
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .gallery-thumb::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .gallery-thumb:hover::after {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .property-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px; /* Reduced gap */
+    }
+
+    .property-info {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 25px; /* Reduced padding */
+      box-shadow: var(--shadow-lg);
+    }
+
+    .property-price {
+      font-size: 1.8rem; /* Slightly smaller */
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 15px; /* Reduced margin */
+    }
+
+    .property-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px; /* Reduced gap */
+      margin-bottom: 25px; /* Reduced margin */
+    }
+
+    .meta-item {
+      text-align: center;
+      padding: 12px; /* Reduced padding */
+      background: rgba(37, 99, 235, 0.05);
+      border-radius: var(--radius);
+    }
+
+    .meta-item i {
+      color: var(--accent);
+      font-size: 1.4rem; /* Slightly smaller */
+      margin-bottom: 8px; /* Reduced margin */
+    }
+
+    .property-description h3 {
+      color: var(--primary);
+      margin-bottom: 12px; /* Reduced margin */
+    }
+
+    .property-description p {
+      margin-bottom: 15px; /* Reduced margin */
+    }
+
+    .property-features h3 {
+      color: var(--primary);
+      margin-bottom: 12px; /* Reduced margin */
+    }
+
+    .features-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px; /* Reduced gap */
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px; /* Reduced margin */
+    }
+
+    .feature-item i {
+      color: var(--accent);
+      margin-right: 8px; /* Reduced margin */
+    }
+
+    .property-agent {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 25px; /* Reduced padding */
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 15px; /* Reduced gap */
+    }
+
+    .agent-img {
+      width: 110px; /* Slightly smaller */
+      height: 110px; /* Slightly smaller */
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(37, 99, 235, 0.1); /* Slightly thinner border */
+    }
+
+    .agent-info h3 {
+      color: var(--primary);
+      margin-bottom: 4px; /* Reduced margin */
+    }
+
+    .agent-info p {
+      color: var(--text-light);
+      margin-bottom: 12px; /* Reduced margin */
+    }
+
+    .agent-contact {
+      display: flex;
+      gap: 8px; /* Reduced gap */
+      flex-wrap: wrap;
+    }
+
+    .agent-contact a {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px; /* Reduced padding */
+      background: var(--primary);
+      color: white;
+      border-radius: 50px;
+      font-size: 0.85rem; /* Slightly smaller */
+      transition: var(--transition);
+    }
+
+    .agent-contact a i {
+      margin-right: 5px;
+    }
+
+    .agent-contact a:hover {
+      background: var(--primary-dark);
+    }
+
+    .property-map {
+      height: 360px; /* Slightly shorter */
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-top: 25px; /* Reduced margin */
+      box-shadow: var(--shadow);
+    }
+
+    .property-map iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Single Blog Page */
+    .blog-header {
+      padding: 90px 0 30px; /* Reduced padding */
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+      color: white;
+      text-align: center;
+    }
+
+    .blog-header h1 {
+      font-size: 2.3rem; /* Slightly smaller */
+      margin-bottom: 12px; /* Reduced margin */
+    }
+
+    .blog-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px; /* Reduced gap */
+      margin-bottom: 15px; /* Reduced margin */
+    }
+
+    .blog-date {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .blog-author {
+      display: flex;
+      align-items: center;
+      gap: 8px; /* Reduced gap */
+    }
+
+    .author-img {
+      width: 36px; /* Slightly smaller */
+      height: 36px; /* Slightly smaller */
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .blog-container {
+      padding: 35px 0; /* Reduced padding */
+    }
+
+    .blog-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .blog-img {
+      width: 100%;
+      height: 450px; /* Slightly shorter */
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      margin-bottom: 25px; /* Reduced margin */
+      box-shadow: var(--shadow-lg);
+    }
+
+    .blog-content h2 {
+      color: var(--primary);
+      margin: 20px 0 12px; /* Reduced margins */
+    }
+
+    .blog-content p {
+      margin-bottom: 12px; /* Reduced margin */
+    }
+
+    .blog-content ul, .blog-content ol {
+      margin-bottom: 12px; /* Reduced margin */
+      padding-left: 18px; /* Reduced padding */
+    }
+
+    .blog-content li {
+      margin-bottom: 6px; /* Reduced margin */
+    }
+
+    /* Account Pages */
+    .account-hero {
+      padding: 90px 0 30px; /* Reduced padding */
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2073&q=80') no-repeat center center/cover;
+      color: white;
+      text-align: center;
+    }
+
+    .account-hero h1 {
+      font-size: 2.3rem; /* Slightly smaller */
+      margin-bottom: 12px; /* Reduced margin */
+    }
+
+    .account-container {
+      padding: 35px 0; /* Reduced padding */
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px; /* Reduced gap */
+    }
+
+    .account-sidebar {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 20px; /* Reduced padding */
+      box-shadow: var(--shadow);
+      height: fit-content;
+    }
+
+    .account-nav {
+      list-style: none;
+    }
+
+    .account-nav li {
+      margin-bottom: 6px; /* Reduced margin */
+    }
+
+    .account-nav a {
+      display: block;
+      padding: 8px 12px; /* Reduced padding */
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+
+    .account-nav a:hover,
+    .account-nav a.active {
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--primary);
+    }
+
+    .account-nav a i {
+      margin-right: 6px; /* Reduced margin */
+      width: 16px; /* Slightly smaller */
+      text-align: center;
+    }
+
+    .account-content {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 20px; /* Reduced padding */
+      box-shadow: var(--shadow);
+    }
+
+    .account-content h2 {
+      color: var(--primary);
+      margin-bottom: 12px; /* Reduced margin */
+      padding-bottom: 10px; /* Reduced padding */
+      border-bottom: 1px solid #eee;
+    }
+
+    .account-profile {
+      display: flex;
+      align-items: center;
+      gap: 15px; /* Reduced gap */
+      margin-bottom: 20px; /* Reduced margin */
+    }
+
+    .profile-img {
+      width: 85px; /* Slightly smaller */
+      height: 85px; /* Slightly smaller */
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(37, 99, 235, 0.1); /* Slightly thinner border */
+    }
+
+    .profile-info h3 {
+      margin-bottom: 4px; /* Reduced margin */
+    }
+
+    .profile-info p {
+      color: var(--text-light);
+    }
+
+    .account-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px; /* Reduced gap */
+      margin-bottom: 20px; /* Reduced margin */
+    }
+
+    .detail-item h4 {
+      color: var(--text-light);
+      margin-bottom: 4px; /* Reduced margin */
+      font-weight: 500;
+    }
+
+    .detail-item p {
+      font-weight: 500;
+    }
+
+    .saved-properties {
+      margin-top: 25px; /* Reduced margin */
+    }
+
+    /* Footer */
+    footer {
+      background: var(--footer-bg);
+      color: white;
+      padding: 50px 0 15px; /* Reduced padding */
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px; /* Reduced gap */
+      margin-bottom: 35px; /* Reduced margin */
+    }
+
+    .footer-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.7rem; /* Slightly smaller */
+      font-weight: 700;
+      margin-bottom: 12px; /* Reduced margin */
+      display: inline-block;
+    }
+
+    .footer-logo span {
+      color: var(--accent);
+    }
+
+    .footer-about p {
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 12px; /* Reduced margin */
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px; /* Reduced gap */
+    }
+
+    .footer-social a {
+      width: 36px; /* Slightly smaller */
+      height: 36px; /* Slightly smaller */
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: var(--transition);
+    }
+
+    .footer-social a:hover {
+      background: var(--accent);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .footer-links h3 {
+      color: white;
+      margin-bottom: 12px; /* Reduced margin */
+      font-size: 1.1rem; /* Slightly smaller */
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 6px; /* Reduced margin */
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.7);
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      padding-left: 5px;
+    }
+
+    .footer-newsletter h3 {
+      color: white;
+      margin-bottom: 12px; /* Reduced margin */
+      font-size: 1.1rem; /* Slightly smaller */
+    }
+
+    .newsletter-form {
+      display: flex;
+      margin-bottom: 12px; /* Reduced margin */
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 10px 12px; /* Reduced padding */
+      border: none;
+      border-radius: 50px 0 0 50px;
+      font-family: inherit;
+    }
+
+    .newsletter-form button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 0 18px; /* Reduced padding */
+      border-radius: 0 50px 50px 0;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .newsletter-form button:hover {
+      background: var(--accent-dark);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 12px; /* Reduced padding */
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.85rem; /* Slightly smaller */
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .gallery-main {
+        grid-column: span 1;
+        height: 360px; /* Adjusted height */
+      }
+      
+      .gallery-thumb {
+        height: 170px; /* Adjusted height */
+      }
+
+      .timeline::after {
+        left: 31px;
+      }
+      
+      .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+      }
+      
+      .timeline-item::after {
+        left: 21px;
+      }
+      
+      .left, .right {
+        left: 0;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        padding: 12px 0; /* Reduced padding */
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .nav-links {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 280px;
+        height: 100vh;
+        background: white;
+        flex-direction: column;
+        padding: 70px 25px 25px; /* Reduced padding */
+        transition: all 0.5s ease;
+        z-index: 999;
+        box-shadow: var(--shadow-lg);
+      }
+      
+      .nav-links.active {
+        left: 0;
+      }
+      
+      .nav-links li {
+        margin: 10px 0; /* Reduced margin */
+      }
+      
+      .nav-links a {
+        color: var(--text);
+        font-size: 1rem; /* Slightly smaller */
+        padding: 7px 12px; /* Reduced padding */
+        border-radius: var(--radius);
+        transition: all 0.3s ease;
+      }
+      
+      .nav-links a:hover {
+        background: rgba(37, 99, 235, 0.1);
+        color: var(--primary);
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem; /* Adjusted for mobile */
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .hero-btns {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .section-title h2 {
+        font-size: 1.8rem; /* Adjusted for mobile */
+      }
+      
+      .property-header h1,
+      .blog-header h1,
+      .account-hero h1 {
+        font-size: 1.8rem; /* Adjusted for mobile */
+      }
+      
+      .blog-img {
+        height: 300px; /* Adjusted height */
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero h1 {
+        font-size: 2rem; /* Adjusted for mobile */
+      }
+      
+      .hero p {
+        font-size: 0.95rem; /* Slightly smaller */
+      }
+      
+      .section {
+        padding: 40px 0; /* Adjusted padding */
+      }
+      
+      .section-title h2 {
+        font-size: 1.6rem; /* Adjusted for mobile */
+      }
+      
+      .property-header,
+      .blog-header,
+      .account-hero {
+        padding: 70px 0 25px; /* Adjusted padding */
+      }
+      
+      .property-header h1,
+      .blog-header h1,
+      .account-hero h1 {
+        font-size: 1.6rem; /* Adjusted for mobile */
+      }
+      
+      .blog-img {
+        height: 220px; /* Adjusted height */
+      }
+      
+      .account-container {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-container {
+        grid-template-columns: 1fr 1fr;
+        padding: 15px; /* Reduced padding */
+      }
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideInUp {
+      from { 
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .animate {
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .animate-up {
+      animation: slideInUp 1s ease forwards;
+    }
+
+    .animate-pulse {
+      animation: pulse 2s infinite;
+    }
+
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .delay-1 {
+      animation-delay: 0.2s;
+    }
+
+    .delay-2 {
+      animation-delay: 0.4s;
+    }
+
+    .delay-3 {
+      animation-delay: 0.6s;
+    }
+
+    .delay-4 {
+      animation-delay: 0.8s;
+    }
+
+    .delay-5 {
+      animation-delay: 1s;
+    }
+
+    /* Utility Classes */
+    .text-center {
+      text-align: center;
+    }
+
+    .mt-1 { margin-top: 8px; }
+    .mt-2 { margin-top: 16px; }
+    .mt-3 { margin-top: 24px; }
+    .mt-4 { margin-top: 32px; }
+    .mt-5 { margin-top: 40px; }
+
+    .mb-1 { margin-bottom: 8px; }
+    .mb-2 { margin-bottom: 16px; }
+    .mb-3 { margin-bottom: 24px; }
+    .mb-4 { margin-bottom: 32px; }
+    .mb-5 { margin-bottom: 40px; }
+
+    .hidden {
+      display: none !important;
+    }
+    
+    /* Contact Page Hero Fix */
+    .contact-hero {
+      height: 360px; /* Slightly shorter */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2073&q=80') no-repeat center center/cover;
+      color: white;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-inner">
+        <a href="#/" class="logo">
+          <img src='''https://via.placeholder.com/40x40''' alt='''Hyderabad Homes Logo'''>
+          Hyderabad<span>Homes</span>
+        </a>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="#/" class="active" data-route="/">Home</a></li>
+            <li><a href="#/about" data-route="/about">About</a></li>
+            <li><a href="#/properties" data-route="/properties">Properties</a></li>
+            <li><a href="#/blog" data-route="/blog">Blog</a></li>
+            <li><a href="#/contact" data-route="/contact">Contact</a></li>
+            <li><a href="#/account" data-route="/account" id="account-link">Account</a></li>
+            <li><a href="#/myaccount" data-route="/myaccount" id="myaccount-link" class="hidden">My Account</a></li>
+            <li><a href="#/admin" data-route="/admin" id="admin-link" class="hidden">Admin</a></li>
+          </ul>
+          <button class="mobile-menu-btn" id="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app">
+    <!-- Content will be dynamically inserted here by JavaScript -->
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-container">
+        <div class="footer-about">
+          <a href="#/" class="footer-logo">Hyderabad<span>Homes</span></a>
+          <p>Connecting you to the best properties in Hyderabad. Buy, sell, rent, or invest with confidence.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#/">Home</a></li>
+            <li><a href="#/about">About Us</a></li>
+            <li><a href="#/properties">Properties</a></li>
+            <li><a href="#/blog">Blog</a></li>
+            <li><a href="#/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h3>Services</h3>
+          <ul>
+            <li><a href="#">Buy Property</a></li>
+            <li><a href="#">Sell Property</a></li>
+            <li><a href="#">Rent Property</a></li>
+            <li><a href="#">Property Management</a></li>
+            <li><a href="#">Home Loans</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h3>Newsletter</h3>
+          <p>Subscribe to get updates on new properties and market insights.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your Email">
+            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Hyderabad Homes. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // --- Data ---
+    const blogs = [
+      {
+        id: 1,
+        title: "Hyderabad Real Estate Trends 2024",
+        summary: "Discover the latest trends shaping Hyderabad's real estate market this year.",
+        content: `
+          <p>Hyderabad's real estate market is witnessing unprecedented growth in 2024, with the IT corridor continuing to drive demand. Areas like Gachibowli, Hitech City, and Financial District are seeing the highest appreciation rates.</p>
+          <p>The city's infrastructure development, including the new metro lines and road expansions, has significantly improved connectivity, making suburban areas more attractive to buyers looking for affordable options.</p>
+          <h3>Key Trends:</h3>
+          <ul>
+            <li>15% YoY price appreciation in prime locations</li>
+            <li>Increased demand for ready-to-move-in properties</li>
+            <li>Growing interest in sustainable and smart homes</li>
+            <li>Commercial real estate boom in the IT corridor</li>
+          </ul>
+          <p>For investors, now is an excellent time to consider Hyderabad's real estate market, with projected returns of 8-12% annually over the next five years.</p>
+        `,
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+        date: "May 15, 2024",
+        author: "Rahul Sharma"
+      },
+      {
+        id: 2,
+        title: "How to Choose the Right Property in Hyderabad",
+        summary: "Essential factors to consider when selecting your dream home in Hyderabad.",
+        content: `
+          <p>Choosing the right property is one of the most important financial decisions you'll make. In Hyderabad's diverse real estate market, it's crucial to consider several factors to ensure you make the best choice.</p>
+          <h3>Location Analysis</h3>
+          <p>Hyderabad has several micro-markets, each with its own characteristics. The IT corridor (Gachibowli, Hitech City) offers premium properties with high appreciation potential but at higher prices. Areas like Kukatpally and Miyapur provide more affordable options with good connectivity.</p>
+          <h3>Property Type</h3>
+          <p>Consider whether an apartment, villa, or plot best suits your needs. Apartments offer convenience and amenities, while villas provide more space and privacy. Plots offer the flexibility to build your dream home but require more involvement.</p>
+          <h3>Builder Reputation</h3>
+          <p>Always research the builder's track record. Look for RERA-registered projects with a history of timely delivery and quality construction.</p>
+        `,
+        image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=极速赛车开奖直播官网rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8f极速赛车开奖直播官网Hx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+        date: "April 28, 2024",
+        author: "Priya Reddy"
+      },
+      {
+        id: 3,
+        title: "Benefits of RERA Registered Properties",
+        summary: "Understanding why RERA registration is crucial for property buyers.",
+        content: `
+          <p>The Real Estate (Regulation and Development) Act (RERA) has transformed India's real estate sector, bringing transparency and accountability. Here's why you should always prefer RERA-registered properties:</p>
+          <h3>Buyer Protection</h3>
+          <极速赛车开奖直播官网p>RERA mandates that developers deposit 70% of project funds in a separate escrow account, ensuring your money is used only for construction. This prevents fund diversion to other projects.</p>
+          <h3>Timely Delivery</h3>
+          <p>Developers must disclose project timelines and face penalties for delays. If they fail to deliver on time, you're entitled to a full refund with interest.</p>
+          <h3>Accurate Information</h3>
+          <p>All project details, including approvals, layouts, and specifications, must be disclosed on the RERA website, allowing you to verify claims before investing.</p>
+          <h3>Quality Assurance</h3>
+          <p>Developers are responsible for structural defects for five years after possession, giving you peace of mind about construction quality.</p>
+        `,
+        image: "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+        date: "April 10, 2024",
+        author: "Anil Kumar"
+      },
+      {
+        id: 4,
+        title: "Top 5 Investment Hotspots in Hyderabad",
+        summary: "Explore the best areas for real estate investment in Hyderabad for 2024.",
+        content: `
+          <p>Hyderabad's real estate market offers numerous investment opportunities. Based on growth potential, infrastructure development, and rental yields, here are our top 5 picks for 2024:</p>
+          <h3>1. Gachibowli</h3>
+          <p>The IT hub continues to attract premium prices with major tech companies establishing offices here. Expect 12-15% annual appreciation.</p>
+          <h3>2. Kokapet</h3>
+          <p>Dubbed as the "New Gachibowli," this area is seeing massive development with luxury projects and commercial spaces.</p>
+          <h3>3. Tellapur</h3>
+          <p>A well-planned suburb with integrated townships, excellent connectivity, and more affordable prices than Gachibowli.</p>
+          <h3>4. Narsingi</h3>
+          <p>Adjacent to the Financial District, offering good appreciation potential with upcoming infrastructure projects.</p>
+          <h3>5. Uppal</h3>
+          <p>East Hyderabad's growth corridor with metro connectivity and affordable prices, ideal for budget investors.</p>
+        `,
+        image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+        date: "March 22, 2024",
+        author: "Meena Joshi"
+      },
+      {
+        id: 5,
+        title: "Guide to Home Loans in Hyderabad",
+        summary: "Everything you need to know about securing a home loan for your Hyderabad property.",
+        content: `
+          <p>Buying a home in Hyderabad often requires financing. Here's a comprehensive guide to navigating the home loan process:</p>
+          <h3>Eligibility Criteria</h3>
+          <p>Most banks require:</p>
+          <ul>
+            <li>Minimum age of 21 years at loan inception and maximum of 65 at maturity</li>
+            <li>Stable income source (salaried or self-employed)</li>
+            <li>Minimum work experience (2 years for salaried, 5 years for self-employed)</li>
+            <li>Good credit score (typically 750+)</li>
+          </ul>
+          <h3>Documents Required</h3>
+          <p>Be prepared with:</p>
+          <ul>
+            <li>Identity and address proof</li>
+            <li>Income proof (salary slips, bank statements, IT returns)</li>
+            <li>Property documents (sale agreement, title deeds, NOC)</li>
+            <li>Photographs</li>
+          </ul>
+          <h3>Interest Rate Options</h3>
+          <p>Choose between fixed rates (stable EMIs) or floating rates (lower initial rates but variable). Currently, rates range between 8.4-9.5% in Hyderabad.</p>
+        `,
+        image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+        date: "March 5, 2024",
+        author: "Sanjay Gupta"
+      }
+    ];
+
+    const properties = [
+      {
+        id: 1,
+        title: "Luxury Villa in Banjara Hills",
+        type: "Sale",
+        price: "₹5,00,00,000",
+        location: "Banjara Hills, Hyderabad",
+        images: [
+          "https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+        ],
+        description: "A stunning 5BHK luxury villa with private pool, landscaped garden, and premium finishes in the heart of Banjara Hills. This property offers the ultimate in luxury living with high ceilings, marble flooring, smart home features, and panoramic city views.",
+        details: {
+          area: "6000 sqft",
+          bedrooms: 5,
+          bathrooms: 6,
+          parking: 3,
+          status: "Available",
+          year: 2021,
+          facing: "East",
+          floors: 2,
+          amenities: ["Swimming Pool", "Home Theater", "Gym", "Landscaped Garden", "24x7 Security", "Smart Home", "Servant Quarters", "Power Backup"]
+        },
+        locationMap: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.266589447716!2d78.4302143153556!3d17.44770478804204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb90d5d6e5f7a5%3A0x1e50a5e2a7b5f3b4!2sBanjara%20Hills%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin",
+        agent: {
+          name: "Ravi Kumar",
+          phone: "+91 90000 12345",
+          email: "ravi@hyderabadhomes.com",
+          photo: "https://randomuser.me/api/portraits/men/32.jpg"
+        },
+        additional: {
+          possession: "Ready to Move",
+          furnishing: "Fully Furnished",
+          rera: "Yes",
+          propertyId: "HH-1001"
+        }
+      },
+      {
+        id: 2,
+        title: "2BHK Apartment in Gachibowli",
+        type: "Rent",
+        price: "₹35,000/month",
+        location: "Gachibowli, Hyderabad",
+        images: [
+          "https://images.unsplash.com/photo-1493809842364-78817add7ffb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80"
+        ],
+        description: "Modern 2BHK apartment in a premium gated community with all contemporary amenities. Located just minutes from the IT hub, this property offers convenience and comfort with its spacious rooms, modular kitchen, and premium fittings.",
+        details: {
+          area: "1200 sqft",
+          bedrooms: 2,
+          bathrooms: 2,
+          parking: 1,
+          status: "Available",
+          year: 2019,
+          facing: "North",
+          floors: 10,
+          amenities: ["Clubhouse", "Gym", "Swimming Pool", "Children's Play Area", "Power Backup", "24x7 Security", "Landscaped Gardens"]
+        },
+        locationMap: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.266589447716!2d78.4302143153556!3d17.44770478804204!2m3!1f0!2f0!3极速赛车开奖直播官网f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb90d5d6e5极速赛车开奖直播官网f7a5%3A0x1e50a5e2a7b5f3b4!2sGachibowli%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin",
+        agent: {
+          name: "Priya Sharma",
+          phone: "+91 90000 54321",
+          email: "priya@hyderabadhomes.com",
+          photo: "https://randomuser.me/api/portraits/women/44.jpg"
+        },
+        additional: {
+          possession: "Immediate",
+          furnishing: "Semi Furnished",
+          rera: "Yes",
+          propertyId: "HH-1002"
+        }
+      },
+      {
+        id: 3,
+        title: "3BHK Flat in Hitech City",
+        type: "Sale",
+        price: "₹1,20,00,000",
+        location: "Hitech City, Hyderabad",
+        images: [
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80"
+        ],
+        description: "Spacious 3BHK flat with panoramic city views in a premium high-rise near Hitech City. This property features large windows, premium flooring, modular kitchen, and comes with access to all building amenities.",
+        details: {
+          area: "1800 sqft",
+          bedrooms: 3,
+          bathrooms: 3,
+          parking: 2,
+          status: "Available",
+          year: 2020,
+          facing: "West",
+          floors: 8,
+          amenities: ["Swimming Pool", "Gym", "Clubhouse", "Power Backup", "24x7 Security", "Landscaped Gardens", "Party Hall"]
+        },
+        locationMap: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.266589447716!2d78.4302143153556!3d17.44770478804204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb90d5d6e5f7a5%3A0x1e50a5e2a7b5f3b4!2sHitech%20City%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin",
+        agent: {
+          name: "Sandeep Reddy",
+          phone: "+91 90000 67890",
+          email: "sandeep@hyderabadhomes.com",
+          photo: "https://randomuser.me/api/portraits/men/45.jpg"
+        },
+        additional: {
+          possession: "Ready to Move",
+          furnishing: "Unfurnished",
+          rera: "Yes",
+          propertyId: "HH-1003"
+        }
+      },
+      {
+        id: 4,
+        title: "Commercial Office Space in Madhapur",
+        type: "Rent",
+        price: "₹1,50,000/month",
+        location: "Madhapur, Hyderabad",
+        images: [
+          "https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80"
+        ],
+        description: "Premium commercial office space in the heart of Madhapur's business district. This fully furnished space is ideal for startups and established businesses alike, featuring modern interiors, high-speed internet, and ample parking.",
+        details: {
+          area: "3500 sqft",
+          bedrooms: 0,
+          bathrooms: 2,
+          parking: 5,
+          status: "Available",
+          year: 2018,
+          facing: "South",
+          floors: 5,
+          amenities: ["Conference Room", "Cafeteria", "24x7 Security", "Power Backup", "High-Speed Lifts", "Visitor Parking", "Fire Safety"]
+        },
+        locationMap: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.266589447716!2d78.4302143153556!3d17.44770478804204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb90d5d6e5f7a5%3A0x1e50a5e2a7b5f3b4!2sMadhapur%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin",
+        agent: {
+          name: "Anjali Rao",
+          phone: "+91 90000 11223",
+          email: "anjali@hyderabadhomes.com",
+          photo: "https://randomuser.me/api/portraits/women/55.jpg"
+        },
+        additional: {
+          possession: "Immediate",
+          furnishing: "Fully Furnished",
+          rera: "Yes",
+          propertyId: "HH-1004"
+        }
+      },
+      {
+        id: 5,
+        title: "Luxury Villa in Kondapur",
+        type: "Sale",
+        price: "₹4,00,00,000",
+        location: "Kondapur, Hyderabad",
+        images: [
+          "https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+        ],
+        description: "A luxurious 6BHK villa with private garden, swimming pool, and modern amenities in a serene area of Kondapur. This property offers a perfect blend of luxury and tranquility with its spacious rooms, high ceilings, and premium finishes.",
+        details: {
+          area: "8000 sqft",
+          bedrooms: 6,
+          bathrooms: 7,
+          parking: 4,
+          status: "Available",
+          year: 2022,
+          facing: "North",
+          floors: 2,
+          amenities: ["Swimming Pool", "Home Theater", "Gym", "Landscaped Garden", "24x7 Security", "Smart Home", "Servant Quarters", "Power Backup"]
+        },
+        locationMap: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.266589447716!2d78.4302143153556!3d17.44770478804204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb90d5d6e5f7a5%3A0x1e50a5e2a7b5f3b4!2sKondapur%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin",
+        agent: {
+          name: "Rajesh Kumar",
+          phone: "+91 90000 78901",
+          email: "rajesh@hyderabadhomes.com",
+          photo: "https://randomuser.me/api/portraits/men/33.jpg"
+        },
+        additional: {
+          possession: "Ready to Move",
+          furnishing: "Fully Furnished",
+          rera: "Yes",
+          propertyId: "HH-1005"
+        }
+      },
+      {
+        id: 6,
+        title: "3BHK Apartment in Jubilee Hills",
+        type: "Rent",
+        price: "₹25,000/month",
+        location: "Jubilee Hills, Hyderabad",
+        images: [
+          "https://images.unsplash.com/photo-1493809842364-78817add7ffb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8f极速赛车开奖直播官网GVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80"
+        ],
+        description: "Modern 3BHK apartment in a gated community with all contemporary amenities in the upscale Jubilee Hills area. This property offers a premium lifestyle with its spacious layout, modern kitchen, and access to community facilities.",
+        details: {
+          area: "1500 sqft",
+          bedrooms: 3,
+          bathrooms: 2,
+          parking: 1,
+          status: "Available",
+          year: 2020,
+          facing: "East",
+          floors: 12,
+          amenities: ["Clubhouse", "Gym", "Swimming Pool", "Children's Play Area", "Power Backup", "24x7 Security", "Landscaped Gardens"]
+        },
+        locationMap: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.266589447716!2d78.4302143153556!3d17.44770478804204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb90d5d6e5f7a5%3A0x1e50a5e2a7b5f3b4!2sJubilee%20Hills%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin",
+        agent: {
+          name: "Priya Sharma",
+          phone: "+91 90000 54321",
+          email: "priya@hyderabadhomes.com",
+          photo: "https://randomuser.me/api/portraits/women/44.jpg"
+        },
+        additional: {
+          possession: "Immediate",
+          furnishing: "Semi Furnished",
+          rera: "Yes",
+          propertyId: "HH-1006"
+        }
+      },
+      {
+        id: 7,
+        title: "2BHK Flat in Kukatpally",
+        type: "Sale",
+        price: "₹80,00,000",
+        location: "Kukatpally, Hyderabad",
+        images: [
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80"
+        ],
+        description: "Well-designed 2BHK flat in a well-maintained society in Kukatpally. This property offers a comfortable living space with good natural light, functional layout, and access to basic amenities at an affordable price point.",
+        details: {
+          area: "1200 sqft",
+          bedrooms: 2,
+          bathrooms: 2,
+          parking: 1,
+          status: "Available",
+          year: 2019,
+          facing: "South",
+          floors: 7,
+          amenities: ["Swimming Pool", "Gym", "Power Backup", "24x7 Security", "Children's Play Area"]
+        },
+        locationMap: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.266589447716!2d78.4302143153556!3d17.44770478804204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb90d5d6e5f7a5%3A0x1e50a5e2a7b5f3b4!2sKukatpally%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin",
+        agent: {
+          name: "Rajesh Kumar",
+          phone: "+91 90000 67890",
+          email: "rajesh@hyderabadhomes.com",
+          photo: "https://randomuser.me/api/portraits/men/45.jpg"
+        },
+        additional: {
+          possession: "Ready to Move",
+          furnishing: "Unfurnished",
+          rera: "Yes",
+          propertyId: "HH-1007"
+        }
+      },
+      {
+        id: 8,
+        title: "Commercial Office Space in Gachibowli",
+        type: "Rent",
+        price: "₹1,20,000/month",
+        location: "Gachibowli, Hyderabad",
+        images: [
+          "https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80"
+        ],
+        description: "Premium commercial office space in the heart of Gachibowli's business district. This fully furnished space is ideal for IT companies and startups, featuring modern interiors, high-speed internet, and ample parking.",
+        details: {
+          area: "3000 sqft",
+          bedrooms: 0,
+          bathrooms: 2,
+          parking: 5,
+          status: "Available",
+          year: 2018,
+          facing: "North",
+          floors: 6,
+          amenities: ["Conference Room", "Cafeteria", "24x7 Security", "Power Backup", "High-Speed Lifts", "Visitor Parking", "Fire Safety"]
+        },
+        locationMap: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.266589447716!2d78.4302143153556!3d17.44770478804204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb90d5d6e5f7a5%3A0x1e50a5e2a7b5f3b4!2sGachibowli%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin",
+        agent: {
+          name: "Anjali Rao",
+          phone: "+91 90000 11223",
+          email: "anjali@hyderabadhomes.com",
+          photo: "https://randomuser.me/api/portraits/women/55.jpg"
+        },
+        additional: {
+          possession: "Immediate",
+          furnishing: "Fully Furnished",
+          rera: "Yes",
+          propertyId: "HH-1008"
+        }
+      }
+    ];
+
+    // Popular locations data
+    const popularLocations = [
+      {
+        name: "Gachibowli",
+        properties: "120+ Properties",
+        image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+      },
+      {
+        name: "Banjara Hills",
+        properties: "85+ Properties",
+        image: "https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+      },
+      {
+        name: "Hitech City",
+        properties: "95+ Properties",
+        image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+      },
+      {
+        name: "Jubilee Hills",
+        properties: "75+ Properties",
+        image: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+      }
+    ];
+
+    // --- User/Account Simulation ---
+    let currentUser = null;
+    let users = [
+      {username: "admin", password: "admin", isAdmin: true, name: "Admin User", email: "admin@hyderabadhomes.com", phone: "+91 9876543210"},
+      {username: "user1", password: "password", isAdmin: false, name: "John Doe", email: "john@example.com", phone: "+91 9876543211"}
+    ];
+
+    // --- Routing ---
+    const routes = {
+      "/": renderHome,
+      "/about": renderAbout,
+      "/properties": renderProperties,
+      "/property": renderSingleProperty,
+      "/blog": renderBlog,
+      "/blogpost": renderSingleBlog,
+      "/contact": renderContact,
+      "/account": renderAccount,
+      "/myaccount": renderMyAccount,
+      "/admin": renderAdmin,
+      "/addblog": renderAddBlog
+    };
+
+    function navigate(path) {
+      window.location.hash = "#" + path;
+    }
+
+    function router() {
+      const hash = window.location.hash.replace(/^#/, "") || "/";
+      const [path, param] = hash.split("/").filter(Boolean);
+      
+      // Update active nav link
+      document.querySelectorAll(".nav-links a").forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === "#" + (hash ? "/" + hash : "/"));
+      });
+      
+      // Update account links visibility
+      const myaccountLink = document.getElementById("myaccount-link");
+      const adminLink = document.getElementById("admin-link");
+      const accountLink = document.getElementById("account-link");
+      
+      if (myaccountLink) myaccountLink.classList.toggle("hidden", !currentUser);
+      if (adminLink) adminLink.classList.toggle("hidden", !(currentUser && currentUser.isAdmin));
+      if (accountLink) accountLink.classList.toggle("hidden", !!currentUser);
+      
+      // Route handling
+      if (path === "property" && param) {
+        renderSingleProperty(param);
+      } else if (path === "blog" && param) {
+        renderSingleBlog(param);
+      } else if (routes["/" + path]) {
+        routes["/" + path](param);
+      } else {
+        renderHome();
+      }
+      
+      // Scroll to top of the page
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("hashchange", router);
+    window.addEventListener("DOMContentLoaded", router);
+    
+    // Mobile menu toggle
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const navLinks = document.querySelector('.nav-links');
+      
+      if (mobileMenuBtn && navLinks) {
+        mobileMenuBtn.addEventListener('click', function() {
+          navLinks.classList.toggle('active');
+          const icon = this.querySelector('i');
+          if (navLinks.classList.contains('active')) {
+            icon.className = 'fas fa-times';
+          } else {
+            icon.className = 'fas fa-bars';
+          }
+        });
+        
+        // Close menu when clicking on a link
+        navLinks.addEventListener('click', function(e) {
+          if (e.target.tagName === 'A') {
+            navLinks.classList.remove('active');
+            mobileMenuBtn.querySelector('i').className = 'fas fa-bars';
+          }
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(e) {
+          if (!mobileMenuBtn.contains(e.target) && !navLinks.contains(e.target)) {
+            navLinks.classList.remove('active');
+            mobileMenuBtn.querySelector('i').className = 'fas fa-bars';
+          }
+        });
+      }
+    });
+
+    // --- Page Renderers ---
+    function renderHome() {
+      try {
+        const featuredProperties = properties.slice(0, 6);
+        const featuredBlogs = blogs.slice(0, 3);
+      
+      document.getElementById("app").innerHTML = `
+        <!-- Hero Section with Coastal HD Image -->
+        <section class="hero">
+          <img src=https://wallpaperaccess.com/full/259715.jpg alt="Coastal Hyderabad Properties" class="hero-img">
+          <div class="hero-overlay">
+            <div class="hero-content animate-up">
+              <h1>Luxury Coastal Living in Hyderabad</h1>
+              <p>Discover premium waterfront properties with stunning sea views and exclusive amenities</p>
+              <div class="hero-btns">
+                <a href="#/properties" class="btn">Explore Properties</a>
+                <a href="#/contact" class="btn btn-outline">Schedule Viewing</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="section stats">
+          <div class="container">
+            <div class="stats-container animate delay-1">
+              <div class="stat-card">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Properties Listed</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">Customer Satisfaction</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Years Experience</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Locations Covered</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Search Form -->
+        <section class="section">
+          <div class="container">
+            <div class="search-form animate delay-2">
+              <h3>Find Your Perfect Property</h3>
+              <form onsubmit="searchProperties(event)">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="property-type">Property Type</label>
+                    <select id="property-type" name="propertyType" class="form-control">
+                      <option value="">Any Type</option>
+                      <option value="apartment">Apartment</option>
+                      <option value="villa">Villa</option>
+                      <option value="office">Office</option>
+                      <option value="land">Land</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="location">Location</label>
+                    <select id="location" name="location" class="form-control">
+                      <option value="">Any Location</option>
+                      <option value="banjara-hills">Banjara Hills</option>
+                      <option value="gachibowli">Gachibowli</option>
+                      <option value="hitech-city">Hitech City</option>
+                      <option value="jubilee-hills">Jubilee Hills</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="bedrooms">Bedrooms</label>
+                    <select id="bedrooms" name="bedrooms" class="form-control">
+                      <option value="">Any</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4+">4+</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="price-range">Price Range</label>
+                    <select id="price-range" name="priceRange" class="form-control">
+                      <option value="">Any Price</option>
+                      <option value="0-50">Under ₹50L</option>
+                      <option value="50-100">₹50L - ₹1Cr</option>
+                      <option value="100-200">₹1Cr - ₹2Cr</option>
+                      <option value="200+">Over ₹2Cr</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="btn search-btn">Search Properties</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- Popular Locations -->
+        <section class="section location-blocks">
+          <div class="container">
+            <div class="section-title animate">
+              <h2>Popular Locations</h2>
+              <p>Explore properties in Hyderabad's most sought-after neighborhoods</p>
+            </div>
+            <div class="location-grid">
+              ${popularLocations.map((location, index) => `
+                <div class="location-card animate delay-${index % 4 + 1}">
+                  <img src="${location.image}" alt="${location.name}" class="location-img">
+                  <div class="location-overlay">
+                    <h3 class="location-title">${location.name}</h3>
+                    <p class="location-properties">${location.properties}</p>
+                    <a href="#/properties" class="btn btn-outline" style="margin-top:10px;">View Properties</a>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="section features">
+          <div class="container">
+            <div class="section-title animate">
+              <h2>Why Choose Us</h2>
+              <p>We provide the best service in the real estate industry with our expertise and dedication</p>
+            </div>
+            <div class="features-grid">
+              <div class="feature-card animate delay-1">
+                <div class="feature-icon">
+                  <i class="fas fa-home"></i>
+                </div>
+                <h3>Wide Property Selection</h3>
+                <p>Access to thousands of verified properties across Hyderabad to find your perfect match</p>
+              </div>
+              <div class="feature-card animate delay-2">
+                <div class="feature-icon">
+                  <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>Expert Agents</h3>
+                <p>Our experienced agents provide personalized service to meet your specific needs</p>
+              </div>
+              <div class="feature-card animate delay-3">
+                <div class="feature-icon">
+                  <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Trusted & Secure</h3>
+                <p>All properties are thoroughly verified to ensure safety and legal compliance</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Featured Properties -->
+        <section class="section">
+          <div class="container">
+            <div class="section-title animate">
+              <h2>Featured Properties</h2>
+              <p>Explore our handpicked selection of premium properties in Hyderabad</p>
+            </div>
+            <div class="properties-grid">
+              ${featuredProperties.map((property, index) => `
+                <div class="property-card animate delay-${index % 3 + 1}">
+                  ${property.type === "Sale" ? `<div class="property-badge">For Sale</div>` : `<div class="property-badge" style="background: var(--primary)">For Rent</div>`}
+                  <img src="${property.images[0]}" alt="${property.title}" class="property-img">
+                  <div class="property-content">
+                    <div class="property-price">${property.price}</div>
+                    <h3 class="property-title">${property.title}</h3>
+                    <p class="property-location"><i class="fas fa-map-marker-alt"></i> ${property.location}</p>
+                    <div class="property-details">
+                      <div class="property-detail"><i class="fas fa-bed"></i> ${property.details.bedrooms} Beds</div>
+                      <div class="property-detail"><i class="fas fa-bath"></i> ${property.details.bathrooms} Baths</div>
+                      <div class="property-detail"><i class="fas fa-vector-square"></i> ${property.details.area}</div>
+                    </div>
+                    <a href="#/property/${property.id}" class="btn" style="width:100%; margin-top:15px;">View Details</a>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="text-center animate delay-3">
+              <a href="#/properties" class="btn btn-accent" style="margin-top:30px;">View All Properties</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section testimonials">
+          <div class="container">
+            <div class="section-title animate">
+              <h2>What Our Clients Say</h2>
+              <p>Hear from our satisfied customers about their experience with us</p>
+            </div>
+            <div class="testimonials-grid">
+              <div class="testimonial-card animate delay-1">
+                <div class="testimonial-content">
+                  "Hyderabad Homes helped me find my dream apartment in Gachibowli within my budget. Their agents were knowledgeable and patient throughout the process."
+                </div>
+                <div class="testimonial-author">
+                  <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Client" class="author-img">
+                  <div class="author-info">
+                    <h4>Priya Reddy</h4>
+                    <p>Home Buyer</p>
+                  </div>
+                </div>
+              </div>
+              <div class="testimonial-card animate delay-2">
+                <div class="testimonial-content">
+                  "As an NRI, I was worried about investing in Hyderabad property. The team handled everything remotely and ensured a smooth transaction. Highly recommended!"
+                </div>
+                <div class="testimonial-author">
+                  <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Client" class="author-img">
+                  <div class="author-info">
+                    <h4>Rajesh Nair</h4>
+                    <p>NRI Investor</p>
+                  </div>
+                </div>
+              </div>
+              <div class="testimonial-card animate delay-3">
+                <div class="testimonial-content">
+                  "We sold our villa through Hyderabad Homes and got a better price than we expected. Their marketing strategy and negotiation skills made all the difference."
+                </div>
+                <div class="testimonial-author">
+                  <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Client" class="author-img">
+                  <div class="author-info">
+                    <h4>Sanjay Gupta</h4>
+                    <p>Property Seller</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section class="section">
+          <div class="container">
+            <div class="section-title animate">
+              <h2>Latest Blog Posts</h2>
+              <p>Stay updated with the latest trends and insights in Hyderabad real estate</p>
+            </div>
+            <div class="blog-grid">
+              ${featuredBlogs.map((blog, index) => `
+                <div class="blog-card animate delay-${index % 3 + 1}">
+                  <img src="${blog.image}" alt="${blog.title}" class="blog-img">
+                  <div class="blog-content">
+                    <span class="blog-date">${blog.date}</span>
+                    <h3 class="blog-title">${blog.title}</h3>
+                    <p class="blog-excerpt">${blog.summary}</p>
+                    <a href="#/blog/${blog.id}" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="text-center animate delay-3">
+              <a href="#/blog" class="btn" style="margin-top:30px;">View All Articles</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="section" style="background: var(--primary); padding: 60px 0;">
+          <div class="container">
+            <div class="text-center animate">
+              <h2 style="color: white; margin-bottom: 20px;">Ready to Find Your Dream Home?</h2>
+              <p style="color: rgba(255,255,255,0.8); max-width: 700px; margin: 0 auto 30px;">Contact our expert agents today for personalized assistance in your property search</p>
+              <a href="#/contact" class="btn btn-accent">Contact Us</a>
+            </div>
+          </div>
+        </section>
+      `;
+      } catch (error) {
+        console.error('Error rendering home page:', error);
+        document.getElementById("app").innerHTML = `
+          <section class="hero" style="height: 400px; min-height: auto;">
+            <div class="container">
+              <div class="hero-content animate-up">
+                <h1>Error Loading Page</h1>
+                <p>Sorry, there was an error loading the page. Please try refreshing.</p>
+                <a href="#/" class="btn">Refresh Page</a>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+    }
+
+    function renderAbout() {
+      document.getElementById("app").innerHTML = `
+        <!-- About Hero -->
+        <section class="about-hero">
+          <div class="container">
+            <h1 class="animate-up">About Us</h1>
+          </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section class="about-mission">
+          <div class="container">
+            <div class="mission-container">
+              <div class="mission-img animate">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Our Mission">
+              </div>
+              <div class="mission-content animate delay-1">
+                <h2>Our Mission</h2>
+                <p>At Hyderabad Homes, our mission is to simplify real estate transactions by providing transparent, reliable, and personalized services to our clients. We believe in building long-term relationships based on trust and integrity.</p>
+                <p>Founded in 2010, we have grown to become one of Hyderabad's most trusted real estate portals, helping thousands of clients find their dream homes and make sound property investments.</p>
+                <p>Our team of experienced professionals is dedicated to understanding your unique needs and guiding you through every step of the property journey.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Values Section -->
+        <section class="section">
+          <div class="container">
+            <div class="section-title animate">
+              <h2>Our Core Values</h2>
+              <p>The principles that guide everything we do</p>
+            </div>
+            <div class="features-grid">
+              <div class="feature-card animate delay-1">
+                <div class="feature-icon">
+                  <i class="fas fa-handshake"></i>
+                </div>
+                <h3>Integrity</h3>
+                <p>We conduct our business with honesty and transparency, ensuring our clients always get accurate information.</p>
+              </div>
+              <div class="feature-card animate delay-2">
+                <div class="feature-icon">
+                  <i class="fas fa-star"></i>
+                </div>
+                <h3>Excellence</h3>
+                <p>We strive for excellence in every aspect of our service, from property selection to after-sales support.</p>
+              </div>
+              <div class="feature-card animate delay-3">
+                <div class="feature-icon">
+                  <i class="fas fa-users"></i>
+                </div>
+                <h3>Client Focus</h3>
+                <p>Our clients are at the heart of everything we do. We listen carefully and tailor our services to their needs.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section class="about-achievements">
+          <div class="container">
+            <div class="section-title animate">
+              <h2>Our Achievements</h2>
+              <p>Milestones that showcase our growth and success</p>
+            </div>
+            <div class="achievements-container">
+              <div class="achievement-card animate delay-1">
+                <div class="achievement-icon">
+                  <i class="fas fa-home"></i>
+                </div>
+                <div class="achievement-number">500+</div>
+                <h3 class="achievement-title">Properties Sold</h3>
+              </div>
+              <div class="achievement-card animate delay-2">
+                <div class="achievement-icon">
+                  <i class="fas fa-smile"></i>
+                </div>
+                <div class="achievement-number">1000+</div>
+                <h3 class="achievement-title">Happy Clients</h3>
+              </div>
+              <div class="achievement-card animate delay-3">
+                <div class="achievement-icon">
+                  <i class="fas fa-trophy"></i>
+                </div>
+                <div class="achievement-number">12</div>
+                <h3 class="achievement-title">Industry Awards</h3>
+              </div>
+              <div class="achievement-card animate delay-4">
+                <div class="achievement-icon">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="achievement-number">25+</div>
+                <h3 class="achievement-title">Areas Covered</h3>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="about-timeline">
+          <div class="container">
+            <div class="section-title animate">
+              <h2>Our Journey</h2>
+              <p>Key milestones in our company's history</p>
+            </div>
+            <div class="timeline animate delay-1">
+              <div class="timeline-item left">
+                <div class="timeline-content">
+                  <div class="timeline-date">2010</div>
+                  <h3 class="timeline-title">Company Founded</h3>
+          <p>Started as a small real estate agency in Hyderabad with just 5 employees and a vision to transform property transactions.</p>
+                </div>
+              </div>
+              <div class="timeline-item right">
+                <div class="timeline-content">
+                  <div class="timeline-date">2013</div>
+                  <h3 class="timeline-title">First Office Expansion</h3>
+                  <p>Opened our second branch in Gachibowli to serve the growing IT corridor demand.</p>
+                </div>
+              </div>
+              <div class="timeline-item left">
+                <div class="timeline-content">
+                  <div class="timeline-date">2015</div>
+                  <h3 class="timeline-title">500th Property Sold</h3>
+                  <p>Celebrated our 500th successful property transaction, marking a major milestone.</p>
+                </极速赛车开奖直播官网div>
+              </div>
+              <div class="timeline-item right">
+                <div class="timeline-content">
+                  <div class="timeline-date">2018</div>
+                  <h3 class="timeline-title">Digital Platform Launched</h3>
+                  <p>Introduced our online portal to provide 24/7 access to property listings and services.</p>
+                </div>
+              </div>
+              <div class="timeline-item left">
+                <div class="timeline-content">
+                  <div class="timeline-date">2020</div>
+                  <h3 class="timeline-title">Best Real Estate Brand Award</h3>
+                  <p>Recognized as Hyderabad's Best Real Estate Brand by Property Awards India.</p>
+                </div>
+              </div>
+              <div class="timeline-item right">
+                <div class="timeline-content">
+                  <div class="timeline-date">2024</div>
+                  <h3 class="timeline-title">Current Operations</h3>
+                  <p>Now serving clients across 25+ locations with a team of 150+ real estate professionals.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="about-team">
+          <div class="container">
+            <div class="section-title animate">
+              <h2>Meet Our Team</h2>
+              <p>The dedicated professionals behind our success</p>
+            </div>
+            <div class="team-grid">
+              <div class="team-card animate delay-1">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Team Member" class="team-img">
+                <h3 class="team-name">Ravi Kumar</h3>
+                <p class="team-position">Founder & CEO</p>
+                <div class="team-social">
+                  <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                  <a href="#"><i class="fab fa-twitter"></i></a>
+                  <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+              </div>
+              <div class="team-card animate delay-2">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Team Member" class="team-img">
+                <h3 class="team-name">Priya Sharma</h3>
+                <p class="team-position">Sales Director</p>
+                <div class="team-social">
+                  <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                  <a href="#"><i class="fab fa-twitter"></i></a>
+                  <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+              </div>
+              <div class="team-card animate delay-3">
+                <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Team Member" class="team-img">
+                <h3 class="team-name">Sandeep Reddy</h3>
+                <p class="team-position">Property Consultant</p>
+                <div class="team-social">
+                  <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                  <a href="#"><i class="fab fa-twitter"></i></a>
+                  <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+              </div>
+              <div class="team-card animate delay-4">
+                <img src="https://randomuser.me/api/portraits/women/55.jpg" alt="Team Member" class="team-img">
+                <h3 class="team-name">Anjali Rao</h3>
+                <p class="team-position">Marketing Head</p>
+                <div class="team-social">
+                  <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                  <a href="#"><i class="fab fa-twitter"></i></a>
+                  <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="section" style="background: var(--primary); padding: 60px 0;">
+          <div class="container">
+            <div class="text-center animate">
+              <h2 style="color: white; margin-bottom: 20px;">Want to Join Our Team?</h2>
+              <p style="color: rgba(255,255,255,0.8); max-width: 700px; margin: 0 auto 30px;">We're always looking for talented individuals to join our growing team of real estate professionals.</p>
+              <a href="#/contact" class="btn btn-accent">Contact Us</a>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderProperties() {
+      document.getElementById("app").innerHTML = `
+        <!-- Properties Hero -->
+        <section class="property-header">
+          <div class="container">
+            <h1 class="animate-up">Properties in Hyderabad</h1>
+            <p class="animate delay-1">Browse our extensive collection of properties across the city</p>
+          </div>
+        </section>
+
+        <!-- Properties Listing -->
+        <section class="section">
+          <div class="container">
+            <div class="search-form animate delay-1">
+              <h3>Filter Properties</h3>
+              <form onsubmit="filterProperties(event)">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="property-type">Property Type</label>
+                    <select id="property-type" name="propertyType" class="form-control">
+                      <option value="">Any Type</option>
+                      <option value="apartment">Apartment</option>
+                      <option value="villa">Villa</option>
+                      <option value="office">Office</option>
+                      <option value="land">Land</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="location">Location</label>
+                    <select id="location" name="location" class="form-control">
+                      <option value="">Any Location</option>
+                      <option value="banjara-hills">Banjara Hills</option>
+                      <option value="gachibowli">Gachibowli</option>
+                      <option value="hitech-city">Hitech City</option>
+                      <option value="jubilee-hills">Jubilee Hills</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="bedrooms">Bedrooms</label>
+                    <select id="bedrooms" name="bedrooms" class="form-control">
+                      <option value="">Any</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4+">4+</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="price-range">Price Range</label>
+                    <select id="price-range" name="priceRange" class="form-control">
+                      <option value="">Any Price</option>
+                      <option value="0-50">Under ₹50L</option>
+                      <option value="50-100">₹50L - ₹1Cr</option>
+                      <option value="100-200">₹1Cr - ₹2Cr</option>
+                      <option value="200+">Over ₹2Cr</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="transaction-type">Transaction Type</label>
+                    <select id="transaction-type" name="transactionType" class="form-control">
+                      <option value="">Any</option>
+                      <option value="sale">For Sale</option>
+                      <option value="rent">For Rent</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="btn search-btn">Apply Filters</button>
+                <button type="reset" class="btn btn-outline" style="margin-left:10px;">Reset</button>
+              </form>
+            </div>
+
+            <div class="properties-grid">
+              ${properties.map((property, index) => `
+                <div class="property-card animate delay-${index % 3 + 1}">
+                  ${property.type === "Sale" ? `<div class="property-badge">For Sale</div>` : `<div class="property-badge" style="background: var(--primary)">For Rent</div>`}
+                  <img src="${property.images[0]}" alt="${property.title}" class="property-img">
+                  <div class="property-content">
+                    <div class="property-price">${property.price}</div>
+                    <h3 class="property-title">${property.title}</h3>
+                    <p class="property-location"><i class="fas fa-map-marker-alt"></i> ${property.location}</p>
+                    <div class="property-details">
+                      <div class="property-detail"><i class="fas fa-bed"></i> ${property.details.bedrooms} Beds</div>
+                      <div class="property-detail"><i class="fas fa-bath"></i> ${property.details.bathrooms} Baths</div>
+                      <div class="property-detail"><i class="fas fa-vector-square"></i> ${property.details.area}</div>
+                    </div>
+                    <a href="#/property/${property.id}" class="btn" style="width:100%; margin-top:15px;">View Details</a>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="text-center animate delay-3">
+              <button class="btn btn-accent" style="margin-top:30px;">Load More Properties</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSingleProperty(id) {
+      const property = properties.find(p => p.id == id);
+      if (!property) {
+        navigate("/properties");
+        return;
+      }
+
+      document.getElementById("app").innerHTML = `
+        <!-- Property Header -->
+        <section class="property-header">
+          <div class="container">
+            <h1 class="animate-up">${property.title}</h1>
+            <p class="animate delay-1">${property.location}</p>
+          </div>
+        </section>
+
+        <!-- Property Details -->
+        <section class="property-container">
+          <div class="container">
+            <!-- Gallery -->
+            <div class="property-gallery animate">
+              <div class="gallery-main">
+                <img src="${property.images[0]}" alt="${property.title}">
+              </div>
+              ${property.images.slice(1).map(img => `
+                <div class="gallery-thumb">
+                  <img src="${img}" alt="${property.title}">
+                </div>
+              `).join("")}
+            </div>
+
+            <!-- Details -->
+            <div class="property-details">
+              <div class="property-info animate delay-1">
+                <div class="property-price">${property.price}</div>
+                <div class="property-meta">
+                  <div class="meta-item">
+                    <i class="fas fa-vector-square"></i>
+                    <div>${property.details.area}</div>
+                  </div>
+                  <div class="meta-item">
+                    <i class="fas fa-bed"></i>
+                    <div>${property.details.bedrooms} Beds</div>
+                  </div>
+                  <div class="meta-item">
+                    <i class="fas fa-bath"></i>
+                    <div>${property.details.bathrooms} Baths</div>
+                  </div>
+                  <div class="meta-item">
+                    <i class="fas fa-car"></i>
+                    <div>${property.details.parking} Parking</div>
+                  </div>
+                </div>
+
+                <div class="property-description">
+                  <h3>Description</h3>
+                  <p>${property.description}</p>
+                </div>
+
+                <div class="property-features">
+                  <h3>Features & Amenities</h3>
+                  <div class="features-list">
+                    ${property.details.amenities.map(amenity => `
+                      <div class="feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>${amenity}</span>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+
+                <div class="property-additional mt-4">
+                  <h3>Additional Details</h3>
+                  <div class="features-list">
+                    <div class="feature-item">
+                      <i class="fas fa-calendar-alt"></i>
+                      <span>Year Built: ${property.details.year}</span>
+                    </div>
+                    <div class="feature-item">
+                      <i class="fas fa-compass"></i>
+                      <span>Facing: ${property.details.facing}</span>
+                    </div>
+                    <div class="feature-item">
+                      <i class="fas fa-home"></i>
+                      <span>Possession: ${property.additional.possession}</span>
+                    </div>
+                    <div class="feature-item">
+                      <i class="fas fa-couch"></i>
+                      <span>Furnishing: ${property.additional.furnishing}</span>
+                    </div>
+                    <div class="feature-item">
+                      <i class="fas fa-file-alt"></i>
+                      <span>RERA: ${property.additional.rera}</span>
+                    </div>
+                    <div class="feature-item">
+                      <i class="fas fa-id-card"></i>
+                      <span>Property ID: ${property.additional.propertyId}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Agent -->
+              <div class="property-agent animate delay-2">
+                <img src="${property.agent.photo}" alt="${property.agent.name}" class="agent-img">
+                <div class="agent-info">
+                  <h3>${property.agent.name}</h3>
+                  <p>Property Consultant</p>
+                  <div class="agent-contact">
+                    <a href="tel:${property.agent.phone}"><i class="fas fa-phone"></i> Call</a>
+                    <a href="mailto:${property.agent.email}"><i class="fas fa-envelope"></i> Email</a>
+                    <a href="#/contact"><i class="fas fa-calendar-alt"></i> Schedule Visit</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Map -->
+            <div class="property-map animate delay-3">
+              <iframe src="${property.locationMap}" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <!-- Similar Properties -->
+            <div class="section-title animate delay-3" style="margin-top:60px;">
+              <h2>Similar Properties</h2>
+              <p>You might also be interested in these properties</p>
+            </div>
+            <div class="properties-grid">
+              ${properties.filter(p => p.id != id && p.type === property.type).slice(0, 3).map((similar, index) => `
+                <div class="property-card animate delay-${index + 1}">
+                  ${similar.type === "Sale" ? `<div class="property-badge">For Sale</div>` : `<div class="property-badge" style="background: var(--primary)">For Rent</div>`}
+                  <img src="${similar.images[0]}" alt="${similar.title}" class="property-img">
+                  <div class="property-content">
+                    <div class="property-price">${similar.price}</div>
+                    <h3 class="property-title">${similar.title}</h3>
+                    <p class="property-location"><i class="fas fa-map-marker-alt"></i> ${similar.location}</p>
+                    <div class="property-details">
+                      <div class="property-detail"><i class="fas fa-bed"></i> ${similar.details.bedrooms} Beds</div>
+                      <div class="property-detail"><i class="fas fa-bath"></i> ${similar.details.bathrooms} Baths</div>
+                      <div class="property-detail"><i class="fas fa-vector-square"></i> ${similar.details.area}</div>
+                    </div>
+                    <a href="#/property/${similar.id}" class="btn" style="width:100%; margin-top:15px;">View Details</a>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderBlog() {
+      document.getElementById("app").innerHTML = `
+        <!-- Blog Hero -->
+        <section class="blog-header">
+          <div class="container">
+            <h1 class="animate-up">Hyderabad Real Estate Blog</h1>
+            <p class="animate delay-1">Insights, trends and advice for buyers, sellers and investors</p>
+          </div>
+        </section>
+
+        <!-- Blog Listing -->
+        <section class="blog-container">
+          <div class="container">
+            <div class="blog-grid">
+              ${blogs.map((blog, index) => `
+                <div class="blog-card animate delay-${index % 3 + 1}">
+                  <img src="${blog.image}" alt="${blog.title}" class="blog-img">
+                  <div class="blog-content">
+                    <span class="blog-date">${blog.date}</span>
+                    <h3 class="blog-title">${blog.title}</h3>
+                    <p class="blog-excerpt">${blog.summary}</p>
+                    <a href="#/blog/${blog.id}" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            ${currentUser && currentUser.isAdmin ? `
+              <div class="text-center animate delay-3">
+                <a href="#/addblog" class="btn btn-accent" style="margin-top:30px;">Add New Blog Post</a>
+              </div>
+            ` : ''}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSingleBlog(id) {
+      const blog = blogs.find(b => b.id == id);
+      if (!blog) {
+        navigate("/blog");
+        return;
+      }
+
+      document.getElementById("app").innerHTML = `
+        <!-- Blog Header -->
+        <section class极速赛车开奖直播官网="blog-header">
+          <div class="container">
+            <h1 class="animate-up">${blog.title}</h1>
+            <div class="blog-meta animate delay-1">
+              <span class="blog-date">${blog.date}</span>
+              <div class="blog-author">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Author" class="author-img">
+                <span>By ${blog.author}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Blog Content -->
+        <section class="blog-container">
+          <div class="container">
+            <div class="blog-content animate delay-1">
+              <img src="${blog.image}" alt="${blog.title}" class="blog-img">
+              <div class="blog-article">
+                ${blog.content}
+              </div>
+            </div>
+
+            <div class="text-center animate delay-2">
+              <a href="#/blog" class="btn" style="margin-top:30px;">Back to Blog</a>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContact() {
+      document.getElementById("app").innerHTML = `
+        <!-- Contact Hero - Fixed -->
+        <section class="contact-hero">
+          <div class="container">
+            <div class="hero-content animate-up">
+              <h1>Contact Us</h1>
+              <p>Get in touch with our team for any inquiries or assistance</p>
+            </极速赛车开奖直播官网div>
+          </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section contact">
+          <div class="container">
+            <div class="contact-container">
+              <div class="contact-info animate">
+                <h2>Get In Touch</h2>
+                <p>Have questions about properties in Hyderabad? Our team is here to help you find your dream home or investment property.</p>
+                
+                <div class="contact-card">
+                  <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                  </div>
+                  <div class="contact-text">
+                    <h3>Our Office</h3>
+                    <p>123 Hitech City Road, Hyderabad, Telangana 500081</p>
+                  </div>
+                </div>
+                
+                <div class="contact-card">
+                  <div class="contact-icon">
+                    <i class="fas fa-phone-alt"></i>
+                  </div>
+                  <div class="contact-text">
+                    <h3>Phone Number</h3>
+                    <p>+91 40 1234 5678</p>
+                  </div>
+                </div>
+                
+                <div class="contact-card">
+                  <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                  </div>
+                  <div class="contact-text">
+                    <h3>Email Address</h3>
+                    <p>info@hyderabadhomes.com</p>
+                  </div>
+                </div>
+                
+                <div class="contact-card">
+                  <div class="contact-icon">
+                    <i class="fas fa-clock"></i>
+                  </div>
+                  <div class="contact-text">
+                    <h3>Working Hours</h3>
+                    <p>Monday - Saturday: 9:00 AM - 7:00 PM</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="contact-form animate delay-1">
+                <h3>Send Us a Message</h3>
+                <form onsubmit="submitContactForm(event)">
+                  <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" class="form-control" required></textarea>
+                  </div>
+                  <button type="submit" class="btn">Send Message</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="section" style="padding-top:0;">
+          <div class="container">
+            <div class="property-map" style="height:500px;">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.266589447716!2d78.4302143153556!3d17.44770478804204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb90d5d6e5f7a5%3A0x1e50a5e2a7b5f3b4!2sHitech%20City%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAccount() {
+      document.getElementById("app").innerHTML = `
+        <!-- Account Hero -->
+        <section class="account-hero">
+          <div class="container">
+            <h1 class="animate-up">Account Login</h1>
+            <p class="animate delay-1">Access your account to manage properties, favorites and more</p>
+          </div>
+        </section>
+
+        <!-- Account Section -->
+        <section class="section">
+          <div class="container">
+            <div class="account-container">
+              <div class="account-content animate delay-1">
+                <h2>Login</h2>
+                <form onsubmit="login(event)" id="login-form">
+                  <div class="form-group">
+                    <label for="login-username">Username or Email</label>
+                    <input type="text" id="login-username" name="username" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" class="form-control" required>
+                  </div>
+                  <button type="submit" class="btn">Login</button>
+                  <p style="margin-top:15px;">Don't have an account? <a href="#" onclick="showRegisterForm()">Register here</a></p>
+                </form>
+
+                <form onsubmit="register(event)" id="register-form" style="display:none;">
+                  <h2>Register</h2>
+                  <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" name="name" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" name="email" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="register-phone">Phone</label>
+                    <input type="tel" id="register-phone" name="phone" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" name="username" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" name="password" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="register-confirm">Confirm Password</label>
+                    <input type="password" id="register-confirm" name="confirm" class="form-control" required>
+                  </div>
+                  <button type="submit" class="btn">Register</button>
+                  <p style="margin-top:15px;">Already have an account? <a href="#" onclick="showLoginForm()">Login here</a></p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMyAccount() {
+      if (!currentUser) {
+        navigate("/account");
+        return;
+      }
+
+      document.getElementById("app").innerHTML = `
+        <!-- Account Hero -->
+        <section class="account-hero">
+          <div class="container">
+            <h1 class="animate-up">My Account</h1>
+            <p class="animate delay-1">Manage your profile, saved properties and preferences</p>
+          </div>
+        </section>
+
+        <!-- Account Section -->
+        <section class="section">
+          <div class="container">
+            <div class="account-container">
+              <div class="account-sidebar animate">
+                <ul class="account-nav">
+                  <li><a href="#" class="active"><i class="fas fa-user"></i> Profile</a></li>
+                  <li><a href="#"><i class="fas fa-heart"></i> Saved Properties</a></li>
+                  <li><a href="#"><i class="fas fa-bell"></i> Notifications</a></li>
+                  <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                  <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+              </div>
+              
+              <div class="account-content animate delay-1">
+                <h2>Profile Information</h2>
+                <div class="account-profile">
+                  <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="profile-img">
+                  <极速赛车开奖直播官网div class="profile-info">
+                    <h3>${currentUser.name}</h3>
+                    <p>Member since 2023</p>
+                    <button class="btn btn-outline" style="margin-top:10px;">Change Photo</button>
+                  </div>
+                </div>
+                
+                <div class="account-details">
+                  <div class="detail-item">
+                    <h4>Username</h4>
+                    <p>${currentUser.username}</p>
+                  </div>
+                  <div class="detail-item">
+                    <h4>Email</h4>
+                    <p>${currentUser.email}</p>
+                  </div>
+                  <div class="detail-item">
+                    <h4>Phone</h4>
+                    <p>${currentUser.phone}</p>
+                  </div>
+                  <div class="detail-item">
+                    <h4>Account Type</h4>
+                    <p>${currentUser.isAdmin ? 'Administrator' : 'Standard User'}</p>
+                  </div>
+                </div>
+                
+                <button class="btn" style="margin-top:20px;">Edit Profile</button>
+                
+                <div class="saved-properties">
+                  <h2 style="margin-top:40px;">Saved Properties</h2>
+                  <div class="properties-grid">
+                    ${properties.slice(0, 3).map((property, index) => `
+                      <div class="property-card animate delay-${index + 1}">
+                        ${property.type === "Sale" ? `<div class="property-badge">For Sale</div>` : `<div class="property-badge" style="background: var(--primary)">For Rent</div>`}
+                        <img src="${property.images[0]}" alt="${property.title}" class="property-img">
+                        <div class="property-content">
+                          <div class="property-price">${property.price}</div>
+                          <h3 class="property-title">${property.title}</h3>
+                          <p class="property-location"><i class="fas fa-map-marker-alt"></i> ${property.location}</p>
+                          <div class="property-details">
+                            <div class="property-detail"><i class="fas fa-bed"></i> ${property.details.bedrooms} Beds</div>
+                            <div class="property-detail"><i class="fas fa-bath"></i> ${property.details.bathrooms} Baths</div>
+                            <div class="property-detail"><i class="fas fa-vector-square"></i> ${property.details.area}</div>
+                          </div>
+                          <a href="#/property/${property.id}" class="btn" style="width:100%; margin-top:15px;">View Details</a>
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAdmin() {
+      if (!currentUser || !currentUser.isAdmin) {
+        navigate("/");
+        return;
+      }
+
+      document.getElementById("app").innerHTML = `
+        <!-- Account Hero -->
+        <section class="account-hero">
+          <div class="container">
+            <h1 class="animate-up">Admin Dashboard</h1>
+            <p class="animate delay-1">Manage properties, users and website content</p>
+          </div>
+        </section>
+
+        <!-- Admin Section -->
+        <section class="section">
+          <div class="container">
+            <div class="account-container">
+              <div class="account-sidebar animate">
+                <ul class="account-nav">
+                  <li><a href="#" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                  <li><a href="#"><i class="fas fa-home"></i> Properties</a></li>
+                  <li><a href="#/addblog"><i class="fas fa-blog"></i> Blog Posts</a></li>
+                  <li><a href="#"><i class="fas fa-users"></i> Users</a></li>
+                  <li><a href="#"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                  <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                  <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+              </div>
+              
+              <div class="account-content animate delay-1">
+                <h2>Admin Dashboard</h2>
+                
+                <div class="stats-container" style="margin-bottom:40px;">
+                  <div class="stat-card">
+                    <div class="stat-number">${properties.length}</div>
+                    <div class="stat-label">Properties</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-number">${blogs.length}</div>
+                    <div class="stat-label">Blog Posts</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-number">${users.length}</div>
+                    <div class="stat-label">Users</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-number">25</div>
+                    <div class="stat-label">Messages</div>
+                  </div>
+                </div>
+                
+                <div style="margin-bottom:40px;">
+                  <h3>Recent Properties</h3>
+                  <div class="properties-grid">
+                    ${properties.slice(0, 3).map((property, index) => `
+                      <div class="property-card animate delay-${index + 1}">
+                        ${property.type === "Sale" ? `<div class="property-badge">For Sale</div>` : `<div class="property-badge" style="background: var(--primary)">For Rent</div>`}
+                        <img src="${property.images[0]}" alt="${property.title}" class="property-img">
+                        <div class="property-content">
+                          <div class="property-price">${property.price}</div>
+                          <h3 class="property-title">${property.title}</h3>
+                          <p class="property-location"><i class="fas fa-map-marker-alt"></i> ${property.location}</p>
+                          <div class="property-details">
+                            <div class="property-detail"><i class="fas fa-bed"></i> ${property.details.bedrooms} Beds</div>
+                            <div class="property-detail"><i class="fas fa-vector-square"></i> ${property.details.area}</极速赛车开奖直播官网div>
+                          </div>
+                          <div style="display:flex; gap:10px; margin-top:15px;">
+                            <a href="#/property/${property.id}" class="btn" style="flex:1;">View</a>
+                            <button class="btn btn-outline" style="flex:1;">Edit</button>
+                          </div>
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+                
+                <div>
+                  <h3>Recent Blog Posts</h3>
+                  <div class="blog-grid">
+                    ${blogs.slice(0, 2).map((blog, index) => `
+                      <div class="blog-card animate delay-${index + 1}">
+                        <img src="${blog.image}" alt="${blog.title}" class="blog-img">
+                        <div class="blog-content">
+                          <span class="blog-date">${blog.date}</span>
+                          <h3 class="blog-title">${blog.title}</h3>
+                          <p class="blog-excerpt">${blog.summary}</p>
+                          <div style="display:flex; gap:10px; margin-top:15px;">
+                            <a href="#/blog/${blog.id}" class="btn" style="flex:1;">View</a>
+                            <button class="btn btn-outline" style="flex:1;">Edit</button>
+                          </div>
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAddBlog() {
+      if (!currentUser || !currentUser.isAdmin) {
+        navigate("/");
+        return;
+      }
+
+      document.getElementById("app").innerHTML = `
+        <!-- Account Hero -->
+        <section class="account-hero">
+          <div class="container">
+            <h1 class="animate-up">Add New Blog Post</h1>
+            <p class="animate delay-1">Create and publish new content for the blog</p>
+          </div>
+        </section>
+
+        <!-- Add Blog Section -->
+        <section class="section">
+          <div class="container">
+            <div class="account-container">
+              <div class="account-sidebar animate">
+                <ul class="account-nav">
+                  <li><a href="#/admin"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                  <li><a href="#"><i class="fas fa-home"></i> Properties</a></li>
+                  <li><a href="#/blog" class="active"><i class="fas fa-blog"></i> Blog Posts</a></li>
+                  <li><a href="#"><i class="fas fa-users"></i> Users</a></li>
+                  <li><a href="#"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                  <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                  <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+              </div>
+              
+              <div class="account-content animate delay-1">
+                <h2>Create New Blog Post</h2>
+                <form onsubmit="addNewBlog(event)" id="add-blog-form">
+                  <div class="form-group">
+                    <label for="blog-title">Title</label>
+                    <input type="text" id="blog-title" name="title" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for极速赛车开奖直播官网="blog-summary">Summary</label>
+                    <textarea id="blog-summary" name="summary" class="form-control" rows="3" required></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="blog-content">Content</label>
+                    <textarea id="blog-content" name="content" class="form-control" rows="10" required></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="blog-image">Image URL</label>
+                    <input type="url" id="blog-image" name="image" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="blog-author">Author</label>
+                    <input type="text" id="blog-author" name="author" class="form-control" value="${currentUser.name}" required>
+                  </div>
+                  <button type="submit" class="btn">Publish Post</button>
+                  <a href="#/admin" class="btn btn-outline" style="margin-left:10px;">Cancel</a>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // --- Form Handlers ---
+    function showRegisterForm() {
+      document.getElementById('login-form').style.display = 'none';
+      document.getElementById('register-form').style.display = 'block';
+    }
+
+    function showLoginForm() {
+      document.getElementById('register-form').style.display = 'none';
+      document.getElementById('login-form').style.display = 'block';
+    }
+
+    function login(event) {
+      event.preventDefault();
+      const username = document.getElementById('login-username').value;
+      const password = document.getElementById('login-password').value;
+      
+      const user = users.find(u => (u.username === username || u.email === username) && u.password === password);
+      
+      if (user) {
+        currentUser = user;
+        alert('Login successful!');
+        navigate('/myaccount');
+      } else {
+        alert('Invalid username or password');
+      }
+    }
+
+    function register(event) {
+      event.preventDefault();
+      const name = document.getElementById('register-name').value;
+      const email = document.getElementById('register-email').value;
+      const phone = document.getElementById('register-phone').value;
+      const username = document.getElementById('register-username').value;
+      const password = document.getElementById('register-password').value;
+      const confirm = document.getElementById('register-confirm').value;
+      
+      if (password !== confirm) {
+        alert('Passwords do not match');
+        return;
+      }
+      
+      if (users.some(u => u.username === username)) {
+        alert('Username already exists');
+        return;
+      }
+      
+      if (users.some(u => u.email === email)) {
+        alert('Email already registered');
+        return;
+      }
+      
+      const newUser = {
+        username,
+        password,
+        name,
+        email,
+        phone,
+        isAdmin: false
+      };
+      
+      users.push(newUser);
+      currentUser = newUser;
+      alert('Registration successful!');
+      navigate('/myaccount');
+    }
+
+    function logout() {
+      currentUser = null;
+      navigate('/');
+    }
+
+    function submitContactForm(event) {
+      event.preventDefault();
+      alert('Thank you for your message! We will get back to you soon.');
+      event.target.reset();
+    }
+
+    function addNewBlog(event) {
+      event.preventDefault();
+      const form = event.target;
+      const newBlog = {
+        id: blogs.length + 1,
+        title: form.title.value,
+        summary: form.summary.value,
+        content: form.content.value,
+        image: form.image.value,
+        date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+        author: form.author.value
+      };
+      
+      blogs.unshift(newBlog);
+      alert('Blog post published successfully!');
+      navigate('/blog');
+    }
+
+    function searchProperties(event) {
+      event.preventDefault();
+      alert('Search functionality would be implemented here');
+      // In a real app, this would filter the properties list
+    }
+
+    function filterProperties(event) {
+      event.preventDefault();
+      alert('Filter functionality would be implemented here');
+      // In a real app, this would filter the properties list
+    }
+
+    // Initialize the app
+    document.addEventListener('DOMContentLoaded', function() {
+      router();
+      
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', function(e) {
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (mobileMenuBtn && navLinks && 
+            !mobileMenuBtn.contains(e.target) && 
+            !navLinks.contains(e.target)) {
+          navLinks.classList.remove('active');
+          mobileMenuBtn.querySelector('i').className = 'fas fa-bars';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
